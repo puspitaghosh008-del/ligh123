@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bulb Controller</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        h1 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #bdc9d8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .bulb-area {
+            min-height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #bulb {
+            width: 160px;
+            max-width: 100%;
+            transition: all 0.4s ease;
+        }
+
+        .status {
+            margin: 20px 0;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        #statusText {
+            color: #ffcc33;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 13px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            color: white;
+        }
+
+        .on-btn {
+            background: #16a34a;
+        }
+
+        .off-btn {
+            background: #dc2626;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.15);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        footer {
+            color: #aab7c8;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            #bulb {
+                width: 140px;
+            }
+
+            button {
+                flex: 1;
+                padding: 13px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💡 Smart Bulb Controller</h1>
+        <p class="subtitle">Control your light with a single click</p>
+
+        <div class="bulb-area">
+            <img
+                src="pic_bulboff.jpg"
+                id="bulb"
+                alt="Bulb is currently OFF"
+            >
+        </div>
+
+        <div class="status" aria-live="polite">
+            Status: <span id="statusText">OFF</span>
+        </div>
+
+        <div class="buttons">
+            <button class="on-btn" onclick="fun1()">
+                ☀ Turn ON
+            </button>
+
+            <button class="off-btn" onclick="fun2()">
+                Turn OFF
+            </button>
+        </div>
+
+        <footer>
+            Smart Lighting System | Designed with HTML, CSS & JS
+        </footer>
+
+    </div>
+
+    <script>
+        const bulb = document.getElementById("bulb");
+        const statusText = document.getElementById("statusText");
+
+        function fun1() {
+            bulb.src = "pic_bulbon.jpg";
+            bulb.alt = "Bulb is currently ON";
+            statusText.innerText = "ON";
+            statusText.style.color = "#4ade80";
+        }
+
+        function fun2() {
+            bulb.src = "pic_bulboff.jpg";
+            bulb.alt = "Bulb is currently OFF";
+            statusText.innerText = "OFF";
+            statusText.style.color = "#ffcc33";
+        }
+    </script>
+
+</body>
+</html>
